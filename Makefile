@@ -1,5 +1,5 @@
 export ARCHS = armv7
-export TARGET = iphone:clang:9.3:6.0
+export TARGET = iphone:clang:10.3:6.0
 include $(THEOS)/makefiles/common.mk
 APPLICATION_NAME = JITTest
 JITTest_FILES = main.m
