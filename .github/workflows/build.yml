@@ -1,0 +1,29 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  ipa:
+    runs-on: ubuntu-latest
+    env:
+      THEOS: /home/runner/theos
+    steps:
+      - uses: actions/checkout@v4
+      - name: Theos
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fakeroot libtinfo6 zip
+          git clone --recursive https://github.com/theos/theos.git $THEOS
+          mkdir -p $THEOS/toolchain
+          curl -fsSL https://github.com/L1ghtmann/llvm-project/releases/latest/download/iOSToolchain-x86_64.tar.xz | tar -xJ -C $THEOS/toolchain
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/theos/sdks.git /tmp/sdks
+          git -C /tmp/sdks sparse-checkout set iPhoneOS9.3.sdk
+          cp -r /tmp/sdks/iPhoneOS9.3.sdk $THEOS/sdks/
+      - name: Build
+        run: |
+          make package FINALPACKAGE=1
+          mkdir Payload
+          cp -r .theos/_/Applications/JITTest.app Payload/
+          zip -r JITTest.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: JITTest
+          path: JITTest.ipa
