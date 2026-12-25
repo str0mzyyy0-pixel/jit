@@ -1,0 +1,6 @@
+Package: com.example.jittest
+Name: JITTest
+Version: 1.0
+Architecture: iphoneos-arm
+Description: JIT test
+Maintainer: me
