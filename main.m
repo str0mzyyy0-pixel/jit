@@ -63,7 +63,7 @@ static NSString *RunJIT(BOOL rwx) {
 
 @implementation AppDelegate
 - (BOOL)application:(UIApplication *)app didFinishLaunchingWithOptions:(NSDictionary *)options {
-    self.window = [[UIWindow alloc] initWithFrame:[UIScreen mainScreen].bounds];
+    self.window = [[UIWindow alloc] initWithFrame:CGRectMake(0, 0, 768, 1024)];
     self.window.rootViewController = [VC new];
     [self.window makeKeyAndVisible];
     return YES;
